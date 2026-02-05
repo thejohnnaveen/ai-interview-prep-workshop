@@ -1,0 +1,67 @@
+John Smith
+Software Engineer
+Email: john.smith@email.com
+Phone: (555) 123-4567
+LinkedIn: linkedin.com/in/johnsmith
+GitHub: github.com/johnsmith
+
+Summary
+Results-driven software engineer with 5+ years of experience building scalable web
+applications and distributed systems. Passionate about clean code, test-driven
+development, and mentoring junior developers.
+
+Experience
+
+Senior Software Engineer
+TechCorp Inc.
+January 2022 - Present
+- Led the migration of a monolithic application to microservices architecture using
+  Docker and Kubernetes, reducing deployment time by 60%
+- Designed and implemented RESTful APIs serving 10M+ requests per day using Python and FastAPI
+- Mentored a team of 4 junior developers through code reviews and pair programming
+- Implemented CI/CD pipelines using GitHub Actions, reducing release cycles from weekly to daily
+
+Software Engineer
+StartupXYZ
+March 2019 - December 2021
+- Built a real-time data analytics dashboard using React, TypeScript, and D3.js
+- Developed backend services in Python (Django) with PostgreSQL and Redis caching
+- Integrated machine learning models for user behavior prediction using scikit-learn
+- Improved API response times by 40% through query optimization and caching strategies
+
+Junior Developer
+WebAgency Co.
+June 2017 - February 2019
+- Developed responsive web applications using HTML, CSS, JavaScript, and React
+- Built REST APIs with Node.js and Express connected to MongoDB databases
+- Participated in agile development sprints and daily standups
+- Wrote unit tests achieving 85% code coverage using Jest
+
+Education
+
+Bachelor of Science in Computer Science
+University of Technology
+2017
+
+Skills
+
+Programming Languages: Python, JavaScript, TypeScript, SQL, HTML, CSS
+Frameworks: React, Django, FastAPI, Express, Node.js
+Databases: PostgreSQL, MongoDB, Redis, MySQL
+Cloud & DevOps: AWS, Docker, Kubernetes, GitHub Actions, CI/CD, Linux
+Tools: Git, Jira, Agile, Scrum, REST, GraphQL, Microservices
+Data: Machine Learning, scikit-learn, pandas, numpy, data analysis
+
+Projects
+
+Open Source Contribution - FastAPI Middleware
+- Created a rate-limiting middleware for FastAPI with 500+ GitHub stars
+- Published as a PyPI package with comprehensive documentation
+
+Personal Blog Platform
+- Built a full-stack blogging platform using Next.js and PostgreSQL
+- Deployed on AWS with automated CI/CD pipeline
+
+Certifications
+- AWS Certified Solutions Architect - Associate (2023)
+- Certified Kubernetes Application Developer (2022)
