@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Placement Copilot</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🎯</span>
+        <span class="logo-text">Placement <span class="accent">Copilot</span></span>
+      </div>
+      <p class="tagline">Your AI-powered career toolkit for college students</p>
+    </div>
+  </header>
+
+  <!-- NAV TABS -->
+  <nav class="tab-nav">
+    <button class="tab-btn active" onclick="showTab('resume')">📝 Resume Improver</button>
+    <button class="tab-btn" onclick="showTab('matcher')">🔍 JD Matcher</button>
+    <button class="tab-btn" onclick="showTab('interview')">🎤 Interview Prep</button>
+    <button class="tab-btn" onclick="showTab('howto')">📖 How to Use</button>
+  </nav>
+
+  <main class="main-container">
+
+    <!-- ========================
+         SECTION 1: RESUME IMPROVER
+    ========================= -->
+    <section id="tab-resume" class="tab-section active">
+      <div class="card">
+        <div class="card-header">
+          <h2>📝 Resume Improver</h2>
+          <p class="card-desc">Paste your resume text below and get instant improvements — stronger verbs, cleaner structure, and bullet-point formatting.</p>
+        </div>
+        <div class="card-body">
+          <label class="form-label" for="resume-input">Paste Your Resume Text</label>
+          <textarea
+            id="resume-input"
+            class="textarea"
+            rows="10"
+            placeholder="Example:
+I worked on a project that helped track student attendance. I did the backend using Python. I also helped with the frontend. I was responsible for fixing bugs and doing code reviews..."
+          ></textarea>
+          <button class="btn btn-primary" onclick="improveResume()">✨ Improve My Resume</button>
+        </div>
+
+        <div id="resume-output" class="output-area hidden">
+          <h3 class="output-title">✅ Improved Resume</h3>
+          <div id="resume-result" class="output-content"></div>
+          <div class="tips-box">
+            <h4>💡 Pro Tips Applied:</h4>
+            <ul>
+              <li>Replaced weak verbs with strong action verbs</li>
+              <li>Removed filler words for clarity</li>
+              <li>Formatted each point as a bullet</li>
+              <li>Cleaned up passive voice patterns</li>
+            </ul>
+          </div>
+          <button class="btn btn-secondary" onclick="copyOutput('resume-result')">📋 Copy Output</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================
+         SECTION 2: JD MATCHER
+    ========================= -->
+    <section id="tab-matcher" class="tab-section">
+      <div class="card">
+        <div class="card-header">
+          <h2>🔍 Job Description Matcher</h2>
+          <p class="card-desc">Compare your resume against a job description to see which skills you have, which are missing, and what to add.</p>
+        </div>
+        <div class="card-body">
+          <div class="two-col">
+            <div>
+              <label class="form-label" for="matcher-resume">Your Resume</label>
+              <textarea
+                id="matcher-resume"
+                class="textarea"
+                rows="10"
+                placeholder="Paste your resume here...
+
+Example:
+Skills: Python, SQL, Machine Learning, Git, Data Analysis, Tableau
+Experience with pandas, numpy, scikit-learn
+Built a recommendation system using collaborative filtering..."
+              ></textarea>
+            </div>
+            <div>
+              <label class="form-label" for="matcher-jd">Job Description</label>
+              <textarea
+                id="matcher-jd"
+                class="textarea"
+                rows="10"
+                placeholder="Paste the job description here...
+
+Example:
+We are looking for a Data Science Intern with skills in:
+- Python, R, SQL
+- Machine Learning, Deep Learning
+- TensorFlow, PyTorch
+- Data Visualization (Tableau, Power BI)
+- Strong communication skills
+- Experience with NLP..."
+              ></textarea>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="matchJD()">🔍 Analyze Match</button>
+        </div>
+
+        <div id="matcher-output" class="output-area hidden">
+          <div class="match-score-box">
+            <div class="score-circle">
+              <span id="match-percentage">0%</span>
+            </div>
+            <div class="score-label">Match Score</div>
+          </div>
+
+          <div class="match-grid">
+            <div class="match-card matched">
+              <h4>✅ Matched Skills</h4>
+              <div id="matched-skills" class="skill-list"></div>
+            </div>
+            <div class="match-card missing">
+              <h4>❌ Missing Skills</h4>
+              <div id="missing-skills" class="skill-list"></div>
+            </div>
+          </div>
+
+          <div class="suggestions-box">
+            <h4>💡 Suggestions to Improve Your Resume</h4>
+            <ul id="jd-suggestions"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================
+         SECTION 3: INTERVIEW PREP
+    ========================= -->
+    <section id="tab-interview" class="tab-section">
+      <div class="card">
+        <div class="card-header">
+          <h2>🎤 Interview Prep Generator</h2>
+          <p class="card-desc">Select your target role and get 5 role-specific interview questions with model answers to help you prepare.</p>
+        </div>
+        <div class="card-body">
+          <label class="form-label" for="role-select">Select Your Target Role</label>
+          <select id="role-select" class="select-input">
+            <option value="">-- Choose a Role --</option>
+            <option value="ai-intern">🤖 AI Intern</option>
+            <option value="data-science">📊 Data Science Intern</option>
+            <option value="software-dev">💻 Software Developer</option>
+            <option value="frontend-dev">🎨 Frontend Developer</option>
+          </select>
+          <button class="btn btn-primary" onclick="generateQuestions()">🎯 Generate Interview Questions</button>
+        </div>
+
+        <div id="interview-output" class="output-area hidden">
+          <h3 class="output-title" id="interview-role-title"></h3>
+          <div id="questions-list" class="questions-container"></div>
+          <div class="tips-box">
+            <h4>📌 Interview Tips:</h4>
+            <ul>
+              <li>Use the <strong>STAR method</strong>: Situation, Task, Action, Result</li>
+              <li>Research the company before your interview</li>
+              <li>Prepare 2–3 questions to ask the interviewer</li>
+              <li>Practice out loud — don't just read silently</li>
+            </ul>
+          </div>
+          <button class="btn btn-secondary" onclick="copyOutput('questions-list')">📋 Copy All Q&A</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================
+         SECTION 4: HOW TO USE
+    ========================= -->
+    <section id="tab-howto" class="tab-section">
+      <div class="card">
+        <div class="card-header">
+          <h2>📖 How to Use This Project</h2>
+          <p class="card-desc">A beginner-friendly guide to getting the most out of Placement Copilot.</p>
+        </div>
+        <div class="card-body howto-body">
+
+          <div class="howto-step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h3>📝 Resume Improver</h3>
+              <p>Go to the <strong>Resume Improver</strong> tab. Copy-paste your current resume text into the text box. Click <em>"Improve My Resume"</em>.</p>
+              <p>The tool will:</p>
+              <ul>
+                <li>Replace weak verbs like "did", "helped", "worked on" with strong action verbs</li>
+                <li>Remove filler words like "basically", "just", "very"</li>
+                <li>Format each sentence as a bullet point</li>
+                <li>Clean up passive voice patterns</li>
+              </ul>
+              <div class="howto-example">
+                <strong>Before:</strong> "I helped with the frontend and did some bug fixes."<br/>
+                <strong>After:</strong> "• Developed frontend components and resolved critical bugs."
+              </div>
+            </div>
+          </div>
+
+          <div class="howto-step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h3>🔍 Job Description Matcher</h3>
+              <p>Go to the <strong>JD Matcher</strong> tab. Paste your resume on the left and a job description on the right. Click <em>"Analyze Match"</em>.</p>
+              <p>You will see:</p>
+              <ul>
+                <li>A <strong>match score</strong> (percentage of JD keywords found in your resume)</li>
+                <li><strong>Matched skills</strong> — keywords you already have</li>
+                <li><strong>Missing skills</strong> — keywords from the JD not in your resume</li>
+                <li><strong>Personalized suggestions</strong> to close the gap</li>
+              </ul>
+              <div class="howto-example">
+                <strong>Tip:</strong> Aim for a match score above 60% before applying to any role.
+              </div>
+            </div>
+          </div>
+
+          <div class="howto-step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h3>🎤 Interview Prep Generator</h3>
+              <p>Go to the <strong>Interview Prep</strong> tab. Choose your target role from the dropdown. Click <em>"Generate Interview Questions"</em>.</p>
+              <p>You will get:</p>
+              <ul>
+                <li>5 role-specific interview questions</li>
+                <li>Detailed model answers for each question</li>
+                <li>General interview tips using the STAR method</li>
+              </ul>
+              <div class="howto-example">
+                <strong>Tip:</strong> Practice answering these questions out loud in front of a mirror or record yourself for self-review.
+              </div>
+            </div>
+          </div>
+
+          <div class="howto-step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <h3>🚀 Running This Project</h3>
+              <p>This project is built with pure HTML, CSS, and JavaScript — no frameworks, no installs, no backend needed.</p>
+              <ul>
+                <li><strong>On Replit:</strong> Open the project and click the green "Run" button. It will open in a browser window.</li>
+                <li><strong>Locally:</strong> Download all three files (<code>index.html</code>, <code>style.css</code>, <code>script.js</code>) into the same folder and open <code>index.html</code> in your browser.</li>
+                <li><strong>No internet required</strong> — works 100% offline.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="howto-step">
+            <div class="step-number">5</div>
+            <div class="step-content">
+              <h3>🛠️ How to Customize</h3>
+              <p>This project is beginner-friendly and easy to modify:</p>
+              <ul>
+                <li>Add more roles to the interview prep by editing the <code>interviewData</code> object in <code>script.js</code></li>
+                <li>Add more weak-to-strong verb mappings in the <code>verbMap</code> object</li>
+                <li>Add more technical keywords to the <code>techKeywords</code> list for better JD matching</li>
+                <li>Change colors by editing CSS variables at the top of <code>style.css</code></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="tech-stack-box">
+            <h3>🧰 Tech Stack</h3>
+            <div class="tech-badges">
+              <span class="badge badge-html">HTML5</span>
+              <span class="badge badge-css">CSS3</span>
+              <span class="badge badge-js">JavaScript (ES6)</span>
+              <span class="badge badge-no">No Frameworks</span>
+              <span class="badge badge-no">No Libraries</span>
+              <span class="badge badge-no">No APIs</span>
+            </div>
+            <p style="margin-top:12px;color:var(--text-muted);">Perfect for learning how web projects work under the hood!</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Built with ❤️ for college students | <strong>Placement Copilot</strong> | Pure HTML · CSS · JavaScript</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
